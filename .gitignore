@@ -1,0 +1,6 @@
+node_modules/
+.wrangler/
+.claude/
+.playwright-mcp/
+.claude-design/
+.DS_Store

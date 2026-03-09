@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Lo-Fi Chords Hero — Learn Jazz Chords by Playing</title>
+  <meta name="description" content="A Guitar Hero-style browser game for learning jazz chords. Play falling chords on your MIDI keyboard or computer keys. Master intervals, triads, 7ths and extensions with lo-fi beats.">
+  <meta name="keywords" content="lo-fi, jazz chords, music game, MIDI, piano, chord practice, guitar hero, music theory, learn piano, chord progression">
+  <meta name="author" content="@staskulesh">
+  <meta name="theme-color" content="#1a1a2e">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lo-fi-chords-defence.pages.dev/">
+  <meta property="og:title" content="Lo-Fi Chords Hero — Learn Jazz Chords by Playing">
+  <meta property="og:description" content="A Guitar Hero-style browser game for learning jazz chords. Play falling chords on your MIDI keyboard with lo-fi beats.">
+  <meta property="og:image" content="https://lo-fi-chords-defence.pages.dev/og-image.png">
+  <meta property="og:image:width" content="1408">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="Lo-Fi Chords Hero — dark jazz club scene with glowing neon piano keys">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Lo-Fi Chords Hero">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lo-Fi Chords Hero — Learn Jazz Chords by Playing">
+  <meta name="twitter:description" content="A Guitar Hero-style browser game for learning jazz chords. Play falling chords on your MIDI keyboard with lo-fi beats.">
+  <meta name="twitter:image" content="https://lo-fi-chords-defence.pages.dev/og-image.png">
+  <meta name="twitter:creator" content="@staskulesh">
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect rx='6' width='32' height='32' fill='%23282a36'/><rect x='5' y='8' width='4' height='14' rx='1' fill='%23f8f8f2'/><rect x='10' y='8' width='4' height='14' rx='1' fill='%23f8f8f2'/><rect x='15' y='8' width='4' height='14' rx='1' fill='%23f8f8f2'/><rect x='20' y='8' width='4' height='14' rx='1' fill='%23f8f8f2'/><rect x='8' y='8' width='3' height='9' rx='1' fill='%23282a36'/><rect x='13' y='8' width='3' height='9' rx='1' fill='%23282a36'/><rect x='21' y='8' width='3' height='9' rx='1' fill='%23282a36'/></svg>">
+  <link rel="canonical" href="https://lo-fi-chords-defence.pages.dev/">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300..900&family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daub-ui@latest/daub.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="db-navbar game-nav">
+    <div class="db-navbar__brand nav-brand"><svg class="nav-icon" viewBox="0 0 32 32" width="20" height="20"><rect rx="6" width="32" height="32" fill="var(--db-primary, #bd93f9)"/><rect x="5" y="8" width="4" height="14" rx="1" fill="#f8f8f2"/><rect x="10" y="8" width="4" height="14" rx="1" fill="#f8f8f2"/><rect x="15" y="8" width="4" height="14" rx="1" fill="#f8f8f2"/><rect x="20" y="8" width="4" height="14" rx="1" fill="#f8f8f2"/><rect x="8" y="8" width="3" height="9" rx="1" fill="var(--db-primary, #282a36)"/><rect x="13" y="8" width="3" height="9" rx="1" fill="var(--db-primary, #282a36)"/><rect x="21" y="8" width="3" height="9" rx="1" fill="var(--db-primary, #282a36)"/></svg>Lo-Fi Chords</div>
+    <div class="nav-score">
+      <span class="nav-val" id="score-display">0</span>
+      <span class="nav-sep">·</span>
+      <span class="nav-val nav-val--dim" id="combo-display">x1</span>
+      <span class="nav-sep">·</span>
+      <span class="nav-val nav-val--dim">Lv<span id="level-display">1</span></span>
+      <span class="nav-sep">·</span>
+      <span class="nav-val nav-val--dim" id="bpm-display">120</span>
+      <span class="nav-sep">·</span>
+      <span class="nav-val nav-val--dim" id="key-indicator">C</span>
+    </div>
+    <div class="db-navbar__spacer"></div>
+    <div class="nav-right">
+      <div class="sound-picker" id="sound-picker">
+        <div class="sound-btn sound-btn--digital-strings active" data-sound="digital-strings" title="Digital Strings">🎻</div>
+        <div class="sound-btn sound-btn--lofi-piano" data-sound="lofi-piano" title="Lo-Fi Piano">🎹</div>
+        <div class="sound-btn sound-btn--warm-rhodes" data-sound="warm-rhodes" title="Warm Rhodes">🎸</div>
+        <div class="sound-btn sound-btn--neon-synth" data-sound="neon-synth" title="Neon Synth">🎛️</div>
+        <div class="sound-btn sound-btn--vintage-organ" data-sound="vintage-organ" title="Vintage Organ">🎵</div>
+        <div class="sound-btn sound-btn--glass-bells" data-sound="glass-bells" title="Glass Bells">🔔</div>
+        <div class="sound-btn sound-btn--tape-piano" data-sound="tape-piano" title="Tape Piano">📼</div>
+        <div class="sound-btn sound-btn--dream-pad" data-sound="dream-pad" title="Dream Pad">🌙</div>
+        <div class="sound-btn sound-btn--music-box" data-sound="music-box" title="Music Box">🎶</div>
+      </div>
+      <button class="nav-help" id="randomize-btn" title="Randomize">&#127922;</button>
+      <button class="nav-help" id="settings-btn" title="Settings">&#9881;</button>
+      <button class="nav-help" id="help-btn" title="Help">?</button>
+    </div>
+  </nav>
+
+  <!-- Main game layout -->
+  <div class="game-layout">
+    <main class="game-main">
+      <div class="life-bar-wrap">
+        <div class="life-bar" id="life-bar"></div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="game-canvas"></canvas>
+        <div class="hit-line"></div>
+
+        <!-- Chord sequence strip -->
+        <div class="chord-sequence" id="chord-sequence">
+          <div class="chord-seq__item chord-seq__item--current" id="seq-current">
+            <span class="chord-seq__name" id="chord-name-display"></span>
+            <span class="chord-seq__notes" id="chord-notes-display"></span>
+          </div>
+          <span class="chord-seq__sep">›</span>
+          <div class="chord-seq__item chord-seq__item--next" id="seq-next">
+            <span class="chord-seq__name" id="next-chord-display"></span>
+            <span class="chord-seq__notes" id="next-chord-notes"></span>
+          </div>
+          <span class="chord-seq__sep">›</span>
+          <div class="chord-seq__item chord-seq__item--after" id="seq-after">
+            <span class="chord-seq__name" id="after-chord-display"></span>
+            <span class="chord-seq__notes" id="after-chord-notes"></span>
+          </div>
+        </div>
+
+        <!-- Player chord box (below hit line) -->
+        <div class="chord-overlay chord-overlay--player" id="player-chord-box">
+          <span class="chord-overlay__name" id="player-chord-display"></span>
+          <span class="chord-overlay__notes" id="player-chord-notes"></span>
+        </div>
+      </div>
+      <div id="melody-guide" class="melody-guide"></div>
+      <div id="piano" class="piano"></div>
+    </main>
+  </div>
+
+  <!-- Start Modal -->
+  <div class="db-modal-overlay" id="start-modal" aria-hidden="false">
+    <div class="db-modal">
+      <div class="db-modal__header">
+        <h2>Lo-Fi Chords Hero</h2>
+      </div>
+      <div class="db-modal__body start-modal-body">
+        <p class="db-body">Play falling jazz chords on your MIDI keyboard before they cross the hit line.</p>
+        <div class="db-alert db-alert--info start-midi-alert" id="midi-alert">
+          <div class="db-alert__content">
+            <strong id="midi-alert-title">No MIDI keyboard detected — use computer keys:</strong>
+            <pre class="kb-map">  2 3   5 6 7        ← black keys
+ Q W E R T Y U      ← octave 4
+  S D   G H J        ← black keys
+ Z X C V B N M      ← octave 3</pre>
+            <span style="opacity:0.7;font-size:0.75rem">Hold multiple keys to play chords. Order doesn't matter!</span>
+          </div>
+        </div>
+        <p class="db-body db-body--sm" style="opacity:0.6">What are you comfortable playing today?</p>
+        <div class="mastery-picker" id="mastery-picker">
+          <button class="mastery-pick" data-preset="beginner">
+            <span class="mastery-pick__icon">2</span>
+            <span class="mastery-pick__label">Intervals</span>
+            <span class="mastery-pick__desc">Two notes</span>
+          </button>
+          <button class="mastery-pick" data-preset="intermediate">
+            <span class="mastery-pick__icon">3</span>
+            <span class="mastery-pick__label">Triads</span>
+            <span class="mastery-pick__desc">Three notes</span>
+          </button>
+          <button class="mastery-pick" data-preset="advanced">
+            <span class="mastery-pick__icon">4</span>
+            <span class="mastery-pick__label">7th Chords</span>
+            <span class="mastery-pick__desc">Four notes</span>
+          </button>
+          <button class="mastery-pick" data-preset="expert">
+            <span class="mastery-pick__icon">5</span>
+            <span class="mastery-pick__label">Extensions</span>
+            <span class="mastery-pick__desc">Five notes</span>
+          </button>
+        </div>
+        <div class="mastery-viz" id="mastery-viz-start"></div>
+        <div class="start-modal-controls">
+          <kbd class="db-kbd db-kbd--sm">Space</kbd> Pause &nbsp; <kbd class="db-kbd db-kbd--sm">Esc</kbd> Quit
+        </div>
+      </div>
+      <div class="db-modal__footer start-modal-footer">
+        <button class="db-btn db-btn--primary" id="start-btn">Start Game</button>
+        <div class="modal-credit">Made by <a href="https://x.com/staskulesh" target="_blank" rel="noopener noreferrer">@staskulesh</a> <a href="https://aichess.co/static/easter-egg/index.html" class="easter-egg" title="🎃">🐇</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div class="db-modal-overlay" id="gameover-modal" aria-hidden="true">
+    <div class="db-modal gameover-modal">
+      <div class="db-modal__header">
+        <h2>Game Over</h2>
+      </div>
+      <div class="db-modal__body gameover-body">
+        <div class="gameover-score">
+          <span class="gameover-score__val" id="final-score">0</span>
+          <span class="gameover-score__hi">Hi: <span id="stat-high-score">0</span></span>
+        </div>
+        <div class="gameover-stats">
+          <div class="gameover-stat"><span class="gameover-stat__label">Perfect</span><span class="gameover-stat__val" id="stat-perfect">0</span></div>
+          <div class="gameover-stat"><span class="gameover-stat__label">Good</span><span class="gameover-stat__val" id="stat-good">0</span></div>
+          <div class="gameover-stat"><span class="gameover-stat__label">OK</span><span class="gameover-stat__val" id="stat-ok">0</span></div>
+          <div class="gameover-stat"><span class="gameover-stat__label">Miss</span><span class="gameover-stat__val" id="stat-miss">0</span></div>
+          <div class="gameover-stat"><span class="gameover-stat__label">Combo</span><span class="gameover-stat__val" id="stat-max-combo">0</span></div>
+        </div>
+        <div class="gameover-mastery">
+          <div class="gameover-mastery__label">Chord Mastery</div>
+          <div class="mastery-summary" id="mastery-summary"></div>
+        </div>
+      </div>
+      <div class="db-modal__footer">
+        <button class="db-btn db-btn--primary" id="restart-btn">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause overlay -->
+  <div id="pause-overlay" class="pause-overlay" style="display:none">
+    <div class="db-h1">Paused</div>
+    <p class="db-body">Press <kbd class="db-kbd">Space</kbd> to resume</p>
+  </div>
+
+  <!-- Settings Drawer -->
+  <div class="settings-drawer" id="settings-drawer" aria-hidden="true">
+    <div class="settings-drawer__header">
+      <h2>Settings</h2>
+      <button class="nav-help" id="settings-close-btn" title="Close">&times;</button>
+    </div>
+    <div class="settings-body">
+        <div class="setting-group">
+          <label>MIDI</label>
+          <span id="midi-status" class="nav-midi">No MIDI</span>
+          <button class="db-btn db-btn--sm db-btn--outline" id="midi-retry-btn" title="Re-request MIDI access">Connect</button>
+        </div>
+        <div class="setting-group">
+          <label for="setting-sound">Default Sound</label>
+          <select id="setting-sound" class="db-input">
+            <option value="digital-strings">Digital Strings</option>
+            <option value="lofi-piano">Lo-Fi Piano</option>
+            <option value="warm-rhodes">Warm Rhodes</option>
+            <option value="neon-synth">Neon Synth</option>
+            <option value="vintage-organ">Vintage Organ</option>
+            <option value="glass-bells">Glass Bells</option>
+            <option value="tape-piano">Tape Piano</option>
+            <option value="dream-pad">Dream Pad</option>
+            <option value="music-box">Music Box</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label for="setting-glide">Chord Glide</label>
+          <input type="checkbox" id="setting-glide" checked>
+        </div>
+        <div class="setting-group">
+          <label for="setting-glide-speed">Glide Speed</label>
+          <input type="range" id="setting-glide-speed" min="0.05" max="0.5" step="0.01" value="0.15">
+        </div>
+        <div class="setting-group">
+          <label for="setting-drone-vol">Drone Volume</label>
+          <input type="range" id="setting-drone-vol" min="0" max="1" step="0.05" value="0.7">
+        </div>
+        <div class="setting-group">
+          <label for="setting-texture-vol">Vinyl Texture</label>
+          <input type="range" id="setting-texture-vol" min="0" max="1" step="0.05" value="0.5">
+        </div>
+        <div class="setting-group">
+          <label for="setting-reverb">Reverb</label>
+          <input type="range" id="setting-reverb" min="0" max="1" step="0.05" value="0.45">
+        </div>
+        <div class="setting-group">
+          <label for="setting-lead-sound">Lead Voice</label>
+          <select id="setting-lead-sound" class="db-input">
+            <option value="synth-lead">Synth Lead</option>
+            <option value="warm-lead">Warm Lead</option>
+            <option value="tape-lead">Tape Lead</option>
+            <option value="bell-lead">Bell Lead</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label for="setting-lead-vol">Lead Volume</label>
+          <input type="range" id="setting-lead-vol" min="0" max="0.5" step="0.01" value="0.15">
+        </div>
+        <div class="setting-group">
+          <label for="setting-arp">Arp Mode</label>
+          <input type="checkbox" id="setting-arp">
+        </div>
+        <div class="setting-group">
+          <label for="setting-arp-order">Arp Order</label>
+          <select id="setting-arp-order" class="db-input">
+            <option value="up">Up</option>
+            <option value="down">Down</option>
+            <option value="up-down">Up-Down</option>
+            <option value="random">Random</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label for="setting-arp-rate">Arp Rate</label>
+          <select id="setting-arp-rate" class="db-input">
+            <option value="8th">8th Notes</option>
+            <option value="16th">16th Notes</option>
+            <option value="triplet">Triplets</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label for="setting-auto-randomize">Auto-randomize on key change</label>
+          <input type="checkbox" id="setting-auto-randomize" checked>
+        </div>
+        <div class="setting-group">
+          <label for="setting-key">Key</label>
+          <select id="setting-key" class="db-input">
+            <option value="C">C</option>
+            <option value="C#">C#</option>
+            <option value="D">D</option>
+            <option value="Eb">Eb</option>
+            <option value="E">E</option>
+            <option value="F">F</option>
+            <option value="F#">F#</option>
+            <option value="G">G</option>
+            <option value="Ab">Ab</option>
+            <option value="A">A</option>
+            <option value="Bb">Bb</option>
+            <option value="B">B</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label for="setting-scale">Scale</label>
+          <select id="setting-scale" class="db-input">
+            <option value="major">Major</option>
+            <option value="minor">Minor</option>
+            <option value="dorian">Dorian</option>
+            <option value="mixolydian">Mixolydian</option>
+          </select>
+        </div>
+        <div class="db-separator"></div>
+        <div class="setting-group setting-group--full">
+          <label>Chord Mastery</label>
+          <select id="mastery-preset" class="db-input">
+            <option value="current">Current Progress</option>
+            <option value="beginner">Beginner (Intervals)</option>
+            <option value="intermediate">Intermediate (Triads)</option>
+            <option value="advanced">Advanced (7th Chords)</option>
+            <option value="expert">Expert (Extensions)</option>
+          </select>
+        </div>
+        <div class="setting-group setting-group--full">
+          <div class="mastery-viz" id="mastery-viz-settings"></div>
+        </div>
+        <div class="setting-group">
+          <button class="db-btn db-btn--danger db-btn--sm" id="reset-mastery-btn">Reset Progress</button>
+        </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/daub-ui@latest/daub.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tonal@6.2.0/browser/tonal.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
