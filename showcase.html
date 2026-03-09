@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>keyb.dev — Lo-Fi Chords Hero Showcase</title>
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap">
+    <style>
+        /* ===========================================
+           VIEWPORT FITTING: MANDATORY BASE STYLES
+           =========================================== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            max-height: 100%;
+            overflow: hidden;
+            padding: var(--slide-padding);
+            text-align: center;
+        }
+
+        /* ===========================================
+           NEON CYBER THEME
+           =========================================== */
+        :root {
+            --bg-primary: #0a0a1a;
+            --bg-secondary: #12122a;
+            --text-primary: #e8e8f0;
+            --text-secondary: #8888aa;
+            --accent: #c8a2f8;
+            --accent-alt: #6ee7b7;
+            --accent-warm: #f0c674;
+            --glow-accent: rgba(200, 162, 248, 0.4);
+            --glow-alt: rgba(110, 231, 183, 0.3);
+
+            --font-display: 'Clash Display', sans-serif;
+            --font-body: 'Satoshi', sans-serif;
+
+            --title-size: clamp(2rem, 6vw, 5rem);
+            --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+            --h3-size: clamp(1rem, 2.5vw, 1.75rem);
+            --body-size: clamp(0.75rem, 1.5vw, 1.125rem);
+            --small-size: clamp(0.65rem, 1vw, 0.875rem);
+
+            --slide-padding: clamp(1.5rem, 4vw, 4rem);
+            --content-gap: clamp(1rem, 2vw, 2rem);
+            --element-gap: clamp(0.25rem, 1vw, 1rem);
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        /* ===========================================
+           BACKGROUND EFFECTS
+           =========================================== */
+        .slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(200, 162, 248, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(110, 231, 183, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .grid-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(200, 162, 248, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(200, 162, 248, 0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        /* ===========================================
+           TYPOGRAPHY
+           =========================================== */
+        h1 {
+            font-family: var(--font-display);
+            font-size: var(--title-size);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-size: var(--h2-size);
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: var(--content-gap);
+        }
+
+        h3 {
+            font-family: var(--font-display);
+            font-size: var(--h3-size);
+            font-weight: 600;
+        }
+
+        p, li {
+            font-size: var(--body-size);
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .accent { color: var(--accent); }
+        .accent-alt { color: var(--accent-alt); }
+        .accent-warm { color: var(--accent-warm); }
+
+        .glow-text {
+            text-shadow: 0 0 30px var(--glow-accent), 0 0 60px rgba(200, 162, 248, 0.2);
+        }
+
+        .subtitle {
+            font-size: clamp(0.875rem, 2vw, 1.25rem);
+            color: var(--text-secondary);
+            margin-top: var(--element-gap);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        /* ===========================================
+           COMPONENTS
+           =========================================== */
+        .tag {
+            display: inline-block;
+            padding: 0.3em 0.8em;
+            border-radius: 100px;
+            font-size: var(--small-size);
+            font-weight: 500;
+            background: rgba(200, 162, 248, 0.12);
+            color: var(--accent);
+            border: 1px solid rgba(200, 162, 248, 0.2);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+            gap: clamp(0.75rem, 1.5vw, 1.25rem);
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(200, 162, 248, 0.1);
+            border-radius: 12px;
+            padding: clamp(0.75rem, 2vw, 1.5rem);
+            text-align: left;
+            transition: border-color 0.3s, background 0.3s;
+        }
+
+        .card:hover {
+            border-color: rgba(200, 162, 248, 0.3);
+            background: rgba(200, 162, 248, 0.05);
+        }
+
+        .card h3 {
+            margin-bottom: 0.4em;
+            font-size: clamp(0.9rem, 1.8vw, 1.2rem);
+        }
+
+        .card p {
+            font-size: var(--small-size);
+            line-height: 1.5;
+        }
+
+        .card-icon {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            margin-bottom: 0.4em;
+            display: block;
+        }
+
+        .screenshot-container {
+            max-width: min(85vw, 800px);
+            max-height: min(45vh, 400px);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(200, 162, 248, 0.15);
+            box-shadow: 0 0 40px rgba(200, 162, 248, 0.1), 0 20px 60px rgba(0, 0, 0, 0.4);
+            margin: var(--content-gap) auto;
+        }
+
+        .screenshot-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .mastery-flow {
+            display: flex;
+            align-items: center;
+            gap: clamp(0.3rem, 1vw, 0.75rem);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mastery-step {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(200, 162, 248, 0.15);
+            border-radius: 10px;
+            padding: clamp(0.4rem, 1vw, 0.8rem) clamp(0.6rem, 1.5vw, 1.2rem);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .mastery-step.active {
+            border-color: var(--accent);
+            background: rgba(200, 162, 248, 0.1);
+            box-shadow: 0 0 20px var(--glow-accent);
+        }
+
+        .mastery-step h3 {
+            font-size: clamp(0.75rem, 1.5vw, 1rem);
+            margin-bottom: 0.15em;
+        }
+
+        .mastery-step p {
+            font-size: var(--small-size);
+        }
+
+        .arrow {
+            color: var(--text-secondary);
+            font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+            opacity: 0.5;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: clamp(0.6rem, 1.5vw, 1rem) clamp(1.5rem, 4vw, 3rem);
+            background: var(--accent);
+            color: var(--bg-primary);
+            font-family: var(--font-display);
+            font-size: clamp(0.9rem, 2vw, 1.25rem);
+            font-weight: 700;
+            border-radius: 100px;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 0 30px var(--glow-accent);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 50px var(--glow-accent), 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .url-display {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--accent-alt);
+            text-shadow: 0 0 30px var(--glow-alt);
+            margin-bottom: var(--content-gap);
+        }
+
+        /* ===========================================
+           NAVIGATION
+           =========================================== */
+        .nav-dots {
+            position: fixed;
+            right: clamp(0.5rem, 2vw, 1.5rem);
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 100;
+        }
+
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(200, 162, 248, 0.2);
+            border: 1px solid rgba(200, 162, 248, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-dot.active {
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--glow-accent);
+            transform: scale(1.3);
+        }
+
+        .keyboard-hint {
+            position: fixed;
+            bottom: clamp(0.5rem, 2vw, 1.5rem);
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: var(--small-size);
+            color: rgba(200, 162, 248, 0.3);
+            z-index: 100;
+        }
+
+        .keyboard-hint kbd {
+            display: inline-block;
+            padding: 0.15em 0.5em;
+            background: rgba(200, 162, 248, 0.08);
+            border: 1px solid rgba(200, 162, 248, 0.15);
+            border-radius: 4px;
+            font-family: var(--font-body);
+            font-size: inherit;
+        }
+
+        /* ===========================================
+           ANIMATIONS
+           =========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .visible .reveal,
+        .visible .reveal-scale {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .visible .reveal:nth-child(2) { transition-delay: 0.1s; }
+        .visible .reveal:nth-child(3) { transition-delay: 0.2s; }
+        .visible .reveal:nth-child(4) { transition-delay: 0.3s; }
+        .visible .reveal:nth-child(5) { transition-delay: 0.4s; }
+        .visible .reveal:nth-child(6) { transition-delay: 0.5s; }
+
+        .visible .grid .card { opacity: 0; animation: cardIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .visible .grid .card:nth-child(1) { animation-delay: 0.1s; }
+        .visible .grid .card:nth-child(2) { animation-delay: 0.2s; }
+        .visible .grid .card:nth-child(3) { animation-delay: 0.3s; }
+        .visible .grid .card:nth-child(4) { animation-delay: 0.4s; }
+        .visible .grid .card:nth-child(5) { animation-delay: 0.5s; }
+        .visible .grid .card:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .visible .mastery-step { opacity: 0; animation: stepIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .visible .mastery-step:nth-child(1) { animation-delay: 0.1s; }
+        .visible .mastery-step:nth-child(2) { animation-delay: 0.2s; }
+        .visible .mastery-step:nth-child(3) { animation-delay: 0.25s; }
+        .visible .mastery-step:nth-child(4) { animation-delay: 0.3s; }
+        .visible .mastery-step:nth-child(5) { animation-delay: 0.35s; }
+        .visible .mastery-step:nth-child(6) { animation-delay: 0.4s; }
+        .visible .mastery-step:nth-child(7) { animation-delay: 0.45s; }
+        .visible .mastery-step:nth-child(8) { animation-delay: 0.5s; }
+        .visible .mastery-step:nth-child(9) { animation-delay: 0.55s; }
+
+        @keyframes stepIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* ===========================================
+           RESPONSIVE BREAKPOINTS
+           =========================================== */
+        @media (max-height: 700px) {
+            :root {
+                --slide-padding: clamp(0.75rem, 3vw, 2rem);
+                --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+                --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+                --h2-size: clamp(1rem, 3vw, 1.75rem);
+            }
+        }
+
+        @media (max-height: 600px) {
+            :root {
+                --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+                --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+                --title-size: clamp(1.1rem, 4vw, 2rem);
+                --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+            }
+            .nav-dots, .keyboard-hint, .decorative { display: none; }
+        }
+
+        @media (max-height: 500px) {
+            :root {
+                --slide-padding: clamp(0.4rem, 2vw, 1rem);
+                --title-size: clamp(1rem, 3.5vw, 1.5rem);
+                --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+                --body-size: clamp(0.65rem, 1vw, 0.85rem);
+            }
+        }
+
+        @media (max-width: 600px) {
+            :root { --title-size: clamp(1.25rem, 7vw, 2.5rem); }
+            .grid { grid-template-columns: 1fr; }
+            .mastery-flow { gap: 0.2rem; }
+            .arrow { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation dots -->
+    <nav class="nav-dots" aria-label="Slide navigation"></nav>
+    <div class="keyboard-hint"><kbd>&darr;</kbd> scroll or <kbd>Space</kbd> to navigate</div>
+
+    <!-- Slide 1: Title -->
+    <section class="slide grid-bg">
+        <div class="slide-content">
+            <div class="tag reveal">Browser Game</div>
+            <h1 class="reveal glow-text" style="margin-top: var(--content-gap);">
+                Lo-Fi Chords Hero
+            </h1>
+            <p class="subtitle reveal">Guitar Hero meets jazz theory</p>
+            <p class="reveal" style="margin-top: var(--content-gap); max-width: 500px;">
+                Hold falling jazz chords on your keyboard while lo-fi beats play. All audio synthesized in the browser.
+            </p>
+            <div class="url-display reveal" style="margin-top: var(--content-gap);">keyb.dev</div>
+        </div>
+    </section>
+
+    <!-- Slide 2: The Problem -->
+    <section class="slide">
+        <div class="slide-content">
+            <h2 class="reveal">Learning jazz chords is <span class="accent">hard</span></h2>
+            <div class="grid reveal" style="margin-top: var(--content-gap); max-width: 700px;">
+                <div class="card">
+                    <span class="card-icon">📚</span>
+                    <h3>Theory overload</h3>
+                    <p>Books explain voicings but don't build muscle memory</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">😴</span>
+                    <h3>Boring drills</h3>
+                    <p>Repetitive exercises without context or motivation</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🧗</span>
+                    <h3>Steep curve</h3>
+                    <p>Jump from triads to 7ths to extensions with no bridge</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3: The Solution — Gameplay -->
+    <section class="slide grid-bg">
+        <div class="slide-content">
+            <h2 class="reveal">Play chords. <span class="accent-alt">Level up.</span></h2>
+            <div class="screenshot-container reveal-scale">
+                <img src="screenshots/gameplay.png" alt="Gameplay showing falling chord blocks over a piano keyboard">
+            </div>
+            <p class="reveal" style="margin-top: var(--element-gap); max-width: 600px;">
+                Chords fall toward a hit line — hold the right notes on your MIDI or computer keyboard. Lo-fi beats keep you in the groove.
+            </p>
+        </div>
+    </section>
+
+    <!-- Slide 4: Mastery System -->
+    <section class="slide">
+        <div class="slide-content">
+            <h2 class="reveal">Progressive <span class="accent-warm">mastery</span> system</h2>
+            <p class="reveal" style="margin-bottom: var(--content-gap); max-width: 550px;">
+                Each chord family progresses independently. The game adapts to your skill.
+            </p>
+            <div class="mastery-flow reveal">
+                <div class="mastery-step">
+                    <h3>Note</h3>
+                    <p class="accent">1 note</p>
+                </div>
+                <span class="arrow">&rarr;</span>
+                <div class="mastery-step">
+                    <h3>Interval</h3>
+                    <p class="accent">2 notes</p>
+                </div>
+                <span class="arrow">&rarr;</span>
+                <div class="mastery-step">
+                    <h3>Triad</h3>
+                    <p class="accent">3 notes</p>
+                </div>
+                <span class="arrow">&rarr;</span>
+                <div class="mastery-step active">
+                    <h3>7th</h3>
+                    <p class="accent">4 notes</p>
+                </div>
+                <span class="arrow">&rarr;</span>
+                <div class="mastery-step">
+                    <h3>Extension</h3>
+                    <p class="accent">5 notes</p>
+                </div>
+            </div>
+            <p class="reveal" style="margin-top: var(--content-gap); max-width: 500px;">
+                <span class="accent-alt">6 chord families</span> &times; <span class="accent-alt">5 stages</span> &mdash; unlock complexity as you prove mastery. Gate advances when 60% of families level up.
+            </p>
+        </div>
+    </section>
+
+    <!-- Slide 5: Audio Engine -->
+    <section class="slide grid-bg">
+        <div class="slide-content">
+            <h2 class="reveal">Pure <span class="accent">synthesis</span></h2>
+            <p class="reveal" style="margin-bottom: var(--content-gap); max-width: 500px;">
+                Zero samples. Every sound generated in real-time with the Web Audio API.
+            </p>
+            <div class="grid reveal">
+                <div class="card">
+                    <span class="card-icon">🎹</span>
+                    <h3>9 Synth Sounds</h3>
+                    <p>Lo-Fi Piano, Neon Synth, Warm Rhodes, Glass Bells, and more</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🥁</span>
+                    <h3>24 Drum Patterns</h3>
+                    <p>Performance-based blending adapts to your combo streak</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🎸</span>
+                    <h3>14 Bass Lines</h3>
+                    <p>From simple roots to walking bass, matching chord complexity</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🌊</span>
+                    <h3>5-Tier Drones</h3>
+                    <p>Ambient pads that evolve with your mastery level</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">📻</span>
+                    <h3>Lo-Fi Texture</h3>
+                    <p>Vinyl crackle and noise for that authentic lo-fi feel</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🎵</span>
+                    <h3>12 Keys &times; 4 Scales</h3>
+                    <p>Major, Minor, Dorian, Mixolydian — all transpositions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 6: Play Now CTA -->
+    <section class="slide">
+        <div class="slide-content">
+            <h1 class="reveal glow-text">Start playing</h1>
+            <p class="reveal subtitle" style="margin-bottom: var(--content-gap);">No install. No signup. Just open and play.</p>
+            <a href="https://keyb.dev" class="cta-btn reveal" target="_blank" rel="noopener">Play at keyb.dev</a>
+            <p class="reveal" style="margin-top: calc(var(--content-gap) * 2); color: var(--text-secondary);">
+                Works with any MIDI keyboard &mdash; or just use your computer keys
+            </p>
+            <div class="reveal" style="margin-top: var(--content-gap); display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                <span class="tag">Vanilla JS</span>
+                <span class="tag">Web Audio API</span>
+                <span class="tag">Tonal.js</span>
+                <span class="tag">Cloudflare Pages</span>
+                <span class="tag">MIT License</span>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /* ===========================================
+           SLIDE PRESENTATION CONTROLLER
+           =========================================== */
+        class SlidePresentation {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.navContainer = document.querySelector('.nav-dots');
+                this.currentSlide = 0;
+                this.isScrolling = false;
+
+                this.createNavDots();
+                this.setupIntersectionObserver();
+                this.setupKeyboard();
+                this.setupWheel();
+                this.setupTouch();
+
+                // Activate first slide
+                this.slides[0].classList.add('visible');
+                this.updateNav(0);
+            }
+
+            createNavDots() {
+                this.slides.forEach((_, i) => {
+                    const dot = document.createElement('button');
+                    dot.className = 'nav-dot';
+                    dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+                    dot.addEventListener('click', () => this.goTo(i));
+                    this.navContainer.appendChild(dot);
+                });
+                this.dots = this.navContainer.querySelectorAll('.nav-dot');
+            }
+
+            setupIntersectionObserver() {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            const idx = [...this.slides].indexOf(entry.target);
+                            this.currentSlide = idx;
+                            this.updateNav(idx);
+                        }
+                    });
+                }, { threshold: 0.5 });
+
+                this.slides.forEach(slide => observer.observe(slide));
+            }
+
+            setupKeyboard() {
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        this.next();
+                    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        this.prev();
+                    }
+                });
+            }
+
+            setupWheel() {
+                let timeout;
+                document.addEventListener('wheel', (e) => {
+                    if (this.isScrolling) return;
+                    clearTimeout(timeout);
+                    timeout = setTimeout(() => {
+                        if (Math.abs(e.deltaY) > 30) {
+                            this.isScrolling = true;
+                            if (e.deltaY > 0) this.next(); else this.prev();
+                            setTimeout(() => this.isScrolling = false, 800);
+                        }
+                    }, 50);
+                }, { passive: true });
+            }
+
+            setupTouch() {
+                let startY;
+                document.addEventListener('touchstart', (e) => { startY = e.touches[0].clientY; }, { passive: true });
+                document.addEventListener('touchend', (e) => {
+                    const diff = startY - e.changedTouches[0].clientY;
+                    if (Math.abs(diff) > 50) {
+                        if (diff > 0) this.next(); else this.prev();
+                    }
+                }, { passive: true });
+            }
+
+            goTo(idx) {
+                idx = Math.max(0, Math.min(idx, this.slides.length - 1));
+                this.slides[idx].scrollIntoView({ behavior: 'smooth' });
+                this.currentSlide = idx;
+                this.updateNav(idx);
+            }
+
+            next() { this.goTo(this.currentSlide + 1); }
+            prev() { this.goTo(this.currentSlide - 1); }
+
+            updateNav(idx) {
+                this.dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+            }
+        }
+
+        new SlidePresentation();
+    </script>
+</body>
+</html>
